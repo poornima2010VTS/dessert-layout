@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Dessert House</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ================= HEADER ================= */
+header{
+    background:#ffd6d6;
+    padding:15px 30px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    border-bottom:2px solid #c77;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.logo img{ width:200px; }
+.logo h2{ color:#710125; }
+
+nav{
+    display:flex;
+    gap:30px;
+}
+nav a{
+    text-decoration:none;
+    color:#7a0032;
+    font-weight:600;
+}
+
+/* ================= SEARCH BAR (EXACT STYLE) ================= */
+.right{
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.search-wrapper{
+    position:relative;
+    cursor:pointer;
+}
+
+.search-wrapper input{
+    width:180px;
+    padding:8px 40px 8px 18px;
+    border-radius:25px;
+    border:1.5px solid #7a0032;
+    background:white;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.search-wrapper input::placeholder{
+    color:#b56;
+    font-weight:600;
+}
+
+.search-wrapper img{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    width:18px;
+}
+
+/* ================= LOGIN BUTTON ================= */
+.login-btn{
+    padding:8px 16px;
+    border-radius:20px;
+    border:1.5px solid #7a0032;
+    background:#fff;
+    color:#7a0032;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* ================= MAIN ================= */
+main{
+    padding:80px 20px;
+    text-align:center;
+}
+
+/* ================= MODAL COMMON ================= */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.4);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+.modal-box{
+    background:#fff;
+    width:350px;
+    padding:25px;
+    border-radius:18px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:15px;
+    top:12px;
+    cursor:pointer;
+    font-size:20px;
+    color:#c33;
+}
+
+/* ================= LOGIN MODAL ================= */
+.modal-box input{
+    width:100%;
+    padding:12px;
+    margin:15px 0;
+    border-radius:10px;
+    border:1px solid #ddd;
+    background:#eee;
+}
+
+.switch{
+    text-align:right;
+    color:#0057ff;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.modal-box button{
+    width:100%;
+    padding:12px;
+    background:#ffd6d6;
+    border:none;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+    align-items:center;
+}
+
+/* DROPDOWN */
+.dropdown{
+    position:relative;
+}
+
+.dropdown-menu{
+    display:none;
+    position:absolute;
+    top:40px;
+    left:0;
+    width:220px;
+    background:#fdecec;
+    border:1.5px solid #000;
+    z-index:999;
+}
+
+.dropdown-menu li{
+    padding:12px 18px;
+}
+
+.dropdown-menu li a{
+    display:block;
+    color:#7a0032;
+    font-weight:600;
+}
+
+.dropdown-menu li:hover{
+    background:#f7caca;
+}
+
+/* ================= SEARCH MODAL ================= */
+.search-items{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    margin-top:20px;
+}
+
+.search-items a{
+    padding:8px 12px;
+    background:#f1f1f1;
+    border-radius:8px;
+    text-decoration:none;
+    color:#555;
+    font-weight:600;
+    text-align:center;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+    nav{
+        width:100%;
+        justify-content:center;
+        margin-top:10px;
+    }
+    .right{
+        width:100%;
+        justify-content:center;
+        margin-top:10px;
+    }
+} 
+
+/* HERO SLIDER */
+.hero-slider{
+    width:100%;
+    height:420px;
+    overflow:hidden;
+}
+
+.hero-slider img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:opacity 5.0s ease-in-out;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .hero-slider{
+        height:260px;
+    }
+}
+
+.products-section {
+  background: #ffffff;
+  padding: 60px 80px;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 28px;
+  color: #7b001c;
+  margin-bottom: 40px;
+  font-weight: 600;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.product-card {
+  background: #f9ecec;
+  border-radius: 16px;
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.product-card p {
+  margin-top: 15px;
+  font-size: 18px;
+  color: #7b001c;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .products-section {
+    padding: 40px 20px;
+  }
+}
+
+.testimonial-section {
+  padding: 70px 80px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.testimonial-title {
+  font-size: 28px;
+  color: #7b001c;
+  margin-bottom: 40px;
+  font-weight: 600;
+}
+
+.testimonial-box {
+  position: relative;
+  background: #f9ecec;
+  border-radius: 25px;
+  padding: 50px 60px 120px;
+  overflow: hidden;
+}
+
+.testimonial-box p {
+  font-size: 18px;
+  color: #000;
+  line-height: 1.7;
+  max-width: 900px;
+  margin: auto;
+  transition: opacity 0.5s ease;
+}
+
+.testimonial-box h4 {
+  margin-top: 30px;
+  font-size: 18px;
+  font-weight: 600;
+  transition: opacity 0.5s ease;
+}
+
+/* Bottom Wave Design */
+.wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: #d32b4e;
+  border-top-left-radius: 50% 100%;
+  border-top-right-radius: 50% 100%;
+}
+@media (max-width: 768px) {
+  .testimonial-section {
+    padding: 50px 20px;
+  }
+
+  .testimonial-box {
+    padding: 40px 25px 110px;
+  }
+
+  .testimonial-box p {
+    font-size: 16px;
+  }
+}
+
+.best-seller-section {
+  padding: 80px 70px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 30px;
+  color: #7b001c;
+  margin-bottom: 50px;
+  font-weight: 600;
+}
+
+.combo-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+}
+
+.combo-card {
+  background: #f9ecec;
+  padding: 25px;
+  border-radius: 22px;
+  transition: transform 0.3s ease;
+}
+
+.combo-card:hover {
+  transform: translateY(-6px);
+}
+
+.combo-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.combo-card h3 {
+  margin-top: 22px;
+  font-size: 18px;
+  color: #7b001c;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (max-width: 992px) {
+  .combo-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .best-seller-section {
+    padding: 60px 20px;
+  }
+
+  .combo-container {
+    grid-template-columns: 1fr;
+  }
+
+  .combo-card img {
+    height: 240px;
+  }
+}
+
+
+/* FOOTER CSS */
+
+.footer{
+    background:#ffd4d4;
+    padding:80px 30px 50px;
+    position:relative;
+}
+
+/* WAVE SHAPE */
+.footer-wave{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:60px;
+    background:#f9eded;
+    border-bottom-left-radius:100% 40px;
+    border-bottom-right-radius:100% 40px;
+}
+
+.footer-title{
+    text-align:center;
+    color:#7a0032;
+    font-size:28px;
+    margin-bottom:40px;
+    text-decoration:underline;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:40px;
+    align-items:flex-start;
+}
+
+.footer-logo img{
+    width:200px;
+    margin-bottom:10px;
+}
+.footer-logo h3{
+    color:#7a0032;
+}
+
+.footer-links{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    border-left:2px solid #7a0032;
+    padding-left:30px;
+}
+
+.footer-links a{
+    text-decoration:none;
+    color:#7a0032;
+    font-weight:600;
+}
+
+.footer-links a:hover{
+    text-decoration:underline;
+}
+
+.footer-contact{
+    border-left:2px solid #7a0032;
+    padding-left:30px;
+}
+
+.footer-contact p{
+    margin-bottom:12px;
+    color:#7a0032;
+    font-weight:600;
+}
+
+.social-icons{
+    display:flex;
+    gap:15px;
+    margin-top:10px;
+}
+
+.social-icons img{
+    width:32px;
+    cursor:pointer;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+    .footer-container{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:600px){
+    .footer-container{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .footer-links,
+    .footer-contact{
+        border-left:none;
+        padding-left:0;
+    }
+
+    .social-icons{
+        justify-content:center;
+    }
+}
+
+/* ================= FINAL CTA SECTION ================= */
+.final-cta {
+  width: 100%;
+  padding: 60px 40px;
+  background-color: #ffffff;
+}
+
+.cta-wrapper {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* Image */
+.cta-image {
+  flex: auto;
+  }
+
+
+.cta-image img {
+  width: 150%;
+  border-radius: 6px;
+}
+
+/* Button Area */
+.cta-action {
+  flex: 0.8;
+  display: flex;
+  justify-content: center;
+}
+
+/* Button Styling */
+.cta-action button {
+  background-color: #e84b6a;
+  color: #ffffff;
+  border: none;
+  padding: 14px 90px ;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap; 
+  
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.cta-action button:hover {
+  background-color: #d13f5c;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  .cta-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cta-action {
+    margin-top: 25px;
+  }
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+   <div class="logo">
+    <a href="index.html">
+        <img src="logo.png" alt="The Dessert House">
+    </a>
+   
+</div>
+
+<nav>
+  <ul>
+    <li><a href="aboutus.html">About Us</a></li>
+
+    <li class="dropdown">
+      <a href="javascript:void(0)" id="dessertsBtn">Desserts</a>
+      <ul class="dropdown-menu" id="dessertsMenu">
+        <li><a href="desserts.html">All Desserts</a></li>
+        <li><a href="pastry.html">Pastry</a></li>
+        <li><a href="brownies.html">Brownies</a></li>
+        <li><a href="tart.html">Tart</a></li>
+        <li><a href="tea-cake.html">Tea Cake</a></li>
+        <li><a href="cup-cake.html">Cup Cake</a></li>
+        <li><a href="jar-cake.html">Jar Cake</a></li>
+        <li><a href="combos.html">Combos</a></li>
+      </ul>
+    </li>
+
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+    <div class="right">
+        <!-- SEARCH BAR -->
+        <div class="search-wrapper" onclick="openSearch()">
+            <input type="text" placeholder="Search" readonly>
+            <img src="searchicon.png" alt="search">
+        </div>
+
+        <button class="login-btn" onclick="openLogin()">Log In / Sign Up</button>
+    </div>
+</header>
+
+<main>
+  <!-- HERO SLIDER -->
+  <section class="hero-slider">
+    <img id="sliderImage" src="oreo.png" alt="Cake Image">
+  </section>
+</main>
+<!-- ================= LOGIN MODAL ================= -->
+<div class="modal" id="loginModal">
+    <div class="modal-box">
+        <span class="close" onclick="closeLogin()">✖</span>
+        <h2>Login / Sign Up</h2>
+
+        <input id="loginInput" placeholder="Enter Email ID">
+        <div class="switch" onclick="toggleLogin()">With Mobile</div>
+
+        <button onclick="submitLogin()">Get OTP →</button>
+
+        <p style="font-size:13px;margin-top:15px;">
+            By continuing I agree to Terms & Conditions and Privacy Policy
+        </p>
+    </div>
+</div>
+
+<!-- ================= SEARCH MODAL ================= -->
+<div class="modal" id="searchModal">
+    <div class="modal-box">
+        <span class="close" onclick="closeSearch()">✖</span>
+        <h3>Search Desserts</h3>
+
+        <div class="search-items">
+            <a href="brownies.html">Brownies</a>
+            <a href="pastry.html">Pastry</a>
+            <a href="cupcake.html">Cup cake</a>
+            <a href="tart.html">Tart</a>
+            <a href="teacake.html">Tea cake</a>
+            <a href="jarcake.html">Jar cake</a>
+        </div>
+    </div>
+</div>
+
+<section class="products-section">
+  <h2 class="section-title">Our Products</h2>
+
+  <div class="products-grid">
+
+    <div class="product-card">
+      <img src="pastries.png" alt="Pastries">
+      <p>Pastries</p>
+    </div>
+
+    <div class="product-card">
+      <img src="brownies.png" alt="Brownies">
+      <p>Brownies</p>
+    </div>
+
+    <div class="product-card">
+      <img src="jarcakes.png" alt="Jar Cakes">
+      <p>Jar Cakes</p>
+    </div>
+
+    <div class="product-card">
+      <img src="teacakes.png" alt="Tea Cakes">
+      <p>Tea Cakes</p>
+    </div>
+
+    <div class="product-card">
+      <img src="tart.png" alt="Tarts">
+      <p>Tarts</p>
+    </div>
+
+    <div class="product-card">
+      <img src="cupcakes.png" alt="Cup Cakes">
+      <p>Cup Cakes</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="testimonial-section">
+  <h2 class="testimonial-title">Testimonials</h2>
+
+  <div class="testimonial-box">
+    <p id="testimonial-text">
+      The Dessert House is an outlet which will always top our priority list.
+      Scrumptious warm brownies that melt in your mouth leaving you a heavenly
+      sensation exactly what visiting The Dessert House feels like.
+    </p>
+
+    <h4 id="testimonial-author">Anmol Gaba, Chennai</h4>
+
+    <div class="wave"></div>
+  </div>
+</section>
+
+<section class="best-seller-section">
+  <h2 class="section-title">Best Seller Combos</h2>
+
+  <div class="combo-container">
+
+    <div class="combo-card">
+      <img src="cupcakes.png" alt="Assorted Brownies">
+      <h3>Set of Six Assorted<br>Brownies</h3>
+    </div>
+
+    <div class="combo-card">
+      <img src="tart1.png" alt="Assorted Pastries">
+      <h3>Set of Six Assorted<br>Pastries</h3>
+    </div>
+
+    <div class="combo-card">
+      <img src="6assorted.png" alt="Cup Cakes">
+      <h3>Set of Six Assorted<br>Pastries</h3>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    <div class="footer-wave"></div>
+
+    <h2 class="footer-title">Quick links</h2>
+
+    <div class="footer-container">
+
+        <!-- LOGO SECTION -->
+        <div class="footer-logo">
+            <img src="logo.png" alt="The Dessert House">
+           
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="footer-links">
+            <a href="aboutus.html">About Us</a>
+            <a href="desserts.html">Desserts</a>
+            <a href="contact.html">Contact</a>
+            <a href="blogs.html">Blogs</a>
+        </div>
+
+        <!-- POLICIES -->
+        <div class="footer-links">
+            <a href="faq.html">FAQ</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms and Conditions</a>
+            <a href="refund.html">Refund Policy</a>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="footer-contact">
+            <p>📞 +91 987 654 3210</p>
+            <p> contact@thedesserthouse.in</p>
+
+            <div class="social-icons">
+                <a href="https://youtube.com" target="_blank">
+                    <img src="youtubelogo.png" alt="YouTube">
+                </a>
+                <a href="https://facebook.com" target="_blank">
+                    <img src="fblogo.png" alt="Facebook">
+                </a>
+                <a href="https://instagram.com" target="_blank">
+                    <img src="instalogo.png" alt="Instagram">
+                </a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+<!-- ================= FINAL CTA SECTION ================= -->
+<section class="final-cta">
+  <div class="cta-wrapper">
+
+    <!-- Left Image -->
+    <div class="cta-image">
+      <img src="lastsection.png" alt="Dessert Cups">
+    </div>
+
+    <!-- Right Button -->
+    <div class="cta-action">
+      <button onclick="window.location.href='orderonline.html'">
+        Order Online
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<script>
+const dessertsBtn = document.getElementById("dessertsBtn");
+const dessertsMenu = document.getElementById("dessertsMenu");
+
+dessertsBtn.addEventListener("click", () => {
+  dessertsMenu.style.display =
+    dessertsMenu.style.display === "block" ? "none" : "block";
+});
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".dropdown")) {
+    dessertsMenu.style.display = "none";
+  }
+});
+</script>
+
+<script>
+let emailMode = true;
+
+function openLogin(){
+    loginModal.style.display="flex";
+}
+function closeLogin(){
+    loginModal.style.display="none";
+}
+function toggleLogin(){
+    loginInput.placeholder = emailMode ? "Enter Mobile Number" : "Enter Email ID";
+    emailMode = !emailMode;
+}
+function submitLogin(){
+    if(loginInput.value===""){
+        alert("Please enter Email or Mobile");
+        return;
+    }
+    closeLogin();
+    alert("Login Successful");
+}
+
+function openSearch(){
+    searchModal.style.display="flex";
+}
+function closeSearch(){
+    searchModal.style.display="none";
+}
+
+  const images = [
+    "oreo.png",
+    "cakeslice.png",
+    "smallcake.png"
+  ];
+
+  let index = 0;
+  const sliderImage = document.getElementById("sliderImage");
+
+  setInterval(() => {
+    index = (index + 1) % images.length;
+    sliderImage.src = images[index];
+  }, 2000); // change every 2 second
+
+
+</script>
+
+<script>
+const testimonials = [
+  {
+    text: "The Dessert House is an outlet which will always top our priority list. Scrumptious warm brownies that melt in your mouth leaving you a heavenly sensation exactly what visiting The Dessert House feels like.",
+    author: "Anmol Gaba, Chennai"
+  },
+  {
+    text: "Absolutely loved the desserts! The jar cakes were fresh, delicious and beautifully presented. A perfect place to satisfy sweet cravings.",
+    author: "Priya Sharma, Bangalore"
+  },
+  {
+    text: "One of the best dessert places I’ve visited. The pastries are soft, rich, and full of flavour. Highly recommended!",
+    author: "Rahul Verma, Hyderabad"
+  }
+];
+
+let index1 = 0;
+const textEl = document.getElementById("testimonial-text");
+const authorEl = document.getElementById("testimonial-author");
+
+setInterval(() => {
+  textEl.style.opacity = 0;
+  authorEl.style.opacity = 0;
+
+  setTimeout(() => {
+    index1 = (index1 + 1) % testimonials.length;
+    textEl.textContent = testimonials[index1].text;
+    authorEl.textContent = testimonials[index1].author;
+
+    textEl.style.opacity = 1;
+    authorEl.style.opacity = 1;
+  }, 500);
+}, 4000);
+
+
+</script>
+
+</body>
+</html>

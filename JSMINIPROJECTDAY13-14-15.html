@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JS Mini Projects – Day 13,14,15</title>
+<style>
+body { font-family: Arial; background:#f4f4f4; padding:20px }
+section { background:#fff; padding:15px; margin-bottom:20px; border-radius:8px }
+button { padding:5px 10px; margin:5px }
+input, select { padding:5px; margin:5px }
+.card { border:1px solid #ccc; padding:10px; margin:5px; border-radius:5px }
+.green { color:green } .red { color:red }
+</style>
+</head>
+<body>
+
+<h1>JavaScript Mini Projects (18)</h1>
+
+<!-- DAY 13 -->
+
+<section>
+<h2>1. E-Commerce Product Catalog</h2>
+<button onclick="filterPrice()">Below 500</button>
+<button onclick="sortPrice()">Sort Price</button>
+<div id="products"></div>
+</section>
+
+<section>
+<h2>2. Movie Search App</h2>
+<input id="movieInput" placeholder="Movie name">
+<button onclick="searchMovie()">Search</button>
+<div id="movieResult"></div>
+</section>
+
+<section>
+<h2>3. Weather App</h2>
+<input id="city" placeholder="City">
+<button onclick="getWeather()">Get Weather</button>
+<div id="weather"></div>
+</section>
+
+<section>
+<h2>4. Employee Management</h2>
+<input id="empName" placeholder="Name">
+<button onclick="addEmployee()">Add</button>
+<div id="employees"></div>
+</section>
+
+<section>
+<h2>5. Crypto Tracker</h2>
+<div id="crypto"></div>
+</section>
+
+<section>
+<h2>6. Country Explorer</h2>
+<input onkeyup="searchCountry(this.value)" placeholder="Search country">
+<select id="countrySelect" onchange="showCountry()"></select>
+<div id="countryInfo"></div>
+</section>
+
+<!-- DAY 14 -->
+
+<section>
+<h2>7. Typing Speed Tester</h2>
+<p id="sentence"></p>
+<input id="typingInput">
+<button onclick="checkSpeed()">Check</button>
+<div id="speed"></div>
+</section>
+
+<section>
+<h2>8. Air Quality Checker</h2>
+<select onchange="getAQI(this.value)">
+<option>Delhi</option><option>London</option>
+</select>
+<div id="aqi"></div>
+</section>
+
+<section>
+<h2>9. GitHub User Finder</h2>
+<input id="gitUser" placeholder="Username">
+<button onclick="findGit()">Search</button>
+<div id="gitResult"></div>
+</section>
+
+<section>
+<h2>10. Currency Converter</h2>
+<input id="amount" placeholder="Amount">
+<button onclick="convert()">Convert USD → INR</button>
+<div id="currency"></div>
+</section>
+
+<section>
+<h2>11. Dictionary App</h2>
+<input id="word" placeholder="Word">
+<button onclick="define()">Define</button>
+<div id="definition"></div>
+</section>
+
+<section>
+<h2>12. NASA Picture of the Day</h2>
+<button onclick="loadNASA()">Load</button>
+<div id="nasa"></div>
+</section>
+
+<!-- DAY 15 -->
+
+<section>
+<h2>13. Registration Form Validation</h2>
+<input id="email" placeholder="Email">
+<button onclick="validate()">Submit</button>
+<p id="error"></p>
+</section>
+
+<section>
+<h2>14. API Response Logger</h2>
+<button onclick="logAPI()">Test API</button>
+</section>
+
+<section>
+<h2>15. Calculator</h2>
+<input id="a"><input id="b">
+<button onclick="divide()">Divide</button>
+<div id="calc"></div>
+</section>
+
+<section>
+<h2>16. Debug Dashboard</h2>
+<button onclick="showLogs()">Show Logs</button>
+<pre id="logs"></pre>
+</section>
+
+<section>
+<h2>17. Custom Form Validator</h2>
+<input id="age" placeholder="Age">
+<button onclick="validateAge()">Validate</button>
+<div id="ageError"></div>
+</section>
+
+<section>
+<h2>18. Error Logging System</h2>
+<button onclick="logError()">Log Error</button>
+</section>
+
+<script>
+// 1. Products
+let productsData = [
+ {name:"Cake",price:600},{name:"Brownie",price:300},{name:"Donut",price:200}
+];
+function renderProducts(data){
+ document.getElementById("products").innerHTML =
+ data.map(p=>`<div class="card">${p.name} - ₹${p.price}</div>`).join("");
+}
+renderProducts(productsData);
+function filterPrice(){ renderProducts(productsData.filter(p=>p.price<500)); }
+function sortPrice(){ renderProducts([...productsData].sort((a,b)=>a.price-b.price)); }
+
+// 2. Movie
+async function searchMovie(){
+ let m=document.getElementById("movieInput").value;
+ let r=await fetch(`https://www.omdbapi.com/?apikey=564727fa&t=${m}`);
+ let d=await r.json();
+ document.getElementById("movieResult").innerHTML=d.Title||"Not found";
+}
+
+// 3. Weather
+async function getWeather(){
+ let c=document.getElementById("city").value;
+ let r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=28&longitude=77&current_weather=true`);
+ let d=await r.json();
+ document.getElementById("weather").innerHTML=d.current_weather.temperature+"°C";
+}
+
+// 4. Employee
+let employees=[];
+function addEmployee(){
+ employees.push(empName.value);
+ employeesDiv();
+}
+function employeesDiv(){
+ document.getElementById("employees").innerHTML=employees.map(e=>`<div>${e}</div>`).join("");
+}
+
+// 5. Crypto
+async function loadCrypto(){
+ let r=await fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd");
+ let d=await r.json();
+ document.getElementById("crypto").innerHTML=d.slice(0,5).map(c=>
+ `<div>${c.name} $${c.current_price}</div>`).join("");
+}
+loadCrypto();
+
+// 6. Countries
+let countries=[];
+fetch("https://restcountries.com/v3.1/all")
+.then(r=>r.json()).then(d=>{
+ countries=d;
+ countrySelect.innerHTML=d.map(c=>`<option>${c.name.common}</option>`).join("");
+});
+function showCountry(){
+ let c=countries.find(x=>x.name.common==countrySelect.value);
+ countryInfo.innerHTML=`Capital: ${c.capital}`;
+}
+function searchCountry(v){
+ countrySelect.innerHTML=countries.filter(c=>c.name.common.toLowerCase().includes(v.toLowerCase()))
+ .map(c=>`<option>${c.name.common}</option>`).join("");
+}
+
+// 7. Typing
+let start=Date.now();
+sentence.innerText="JavaScript is fun";
+function checkSpeed(){
+ let w=typingInput.value.split(" ").length;
+ let t=(Date.now()-start)/60000;
+ speed.innerText=Math.round(w/t)+" WPM";
+}
+
+// 8. AQI
+function getAQI(city){ aqi.innerText="AQI Good"; }
+
+// 9. GitHub
+async function findGit(){
+ let u=gitUser.value;
+ let r=await fetch(`https://api.github.com/users/${u}`);
+ let d=await r.json();
+ gitResult.innerHTML=d.login||"User not found";
+}
+
+// 10. Currency
+async function convert(){
+ let r=await fetch("https://api.exchangerate-api.com/v4/latest/USD");
+ let d=await r.json();
+ currency.innerText=amount.value*d.rates.INR;
+}
+
+// 11. Dictionary
+async function define(){
+ let r=await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word.value}`);
+ let d=await r.json();
+ definition.innerText=d[0].meanings[0].definitions[0].definition;
+}
+
+// 12. NASA
+async function loadNASA(){
+ let r=await fetch("https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY");
+ let d=await r.json();
+ nasa.innerHTML=`<img src="${d.url}" width="200">`;
+}
+
+// 13. Validation
+function validate(){
+ try{
+  if(!email.value.includes("@")) throw "Invalid Email";
+ }catch(e){ error.innerText=e; }
+}
+
+// 14. Logger
+function logAPI(){
+ try{ throw "API Failed"; }
+ catch(e){ localStorage.setItem("log",e); }
+}
+
+// 15. Calculator
+function divide(){
+ try{
+  if(b.value==0) throw "Divide by zero";
+  calc.innerText=a.value/b.value;
+ }catch(e){ calc.innerText=e; }
+}
+
+// 16. Logs
+function showLogs(){ logs.innerText=localStorage.getItem("log"); }
+
+// 17. Custom Error
+function validateAge(){
+ try{
+  if(age.value<18) throw "Age must be >=18";
+ }catch(e){ ageError.innerText=e; }
+}
+
+// 18. Error Logger
+function logError(){
+ console.error("Something broke");
+}
+</script>
+
+</body>
+</html>

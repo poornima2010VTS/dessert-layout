@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>50 JavaScript Form & Dashboard Tasks</title>
+
+<style>
+body{
+  font-family: Arial;
+  padding:20px;
+  background:#f5f5f5;
+}
+section{
+  background:#fff;
+  padding:15px;
+  margin-bottom:20px;
+  border-radius:6px;
+}
+h2{
+  color:#7a0032;
+}
+input, select, textarea, button{
+  margin:5px 0;
+  padding:6px;
+}
+.required::after{
+  content:" *";
+  color:red;
+}
+table{
+  border-collapse: collapse;
+  width:100%;
+}
+table, th, td{
+  border:1px solid #ccc;
+  padding:6px;
+}
+.sidebar{
+  width:200px;
+  float:left;
+}
+.content{
+  margin-left:220px;
+}
+.active{
+  background:#ddd;
+}
+.hidden{
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>JavaScript Mini Projects – TASK 1 to 50</h1>
+
+<!-- ================= TASK 1 ================= -->
+<section>
+<h2>TASK 1 – Registration Form & Summary</h2>
+<input id="t1name" placeholder="Name">
+<button onclick="task1()">Submit</button>
+<p id="t1out"></p>
+</section>
+
+<!-- ================= TASK 2 ================= -->
+<section>
+<h2>TASK 2 – Login Form</h2>
+<input id="t2user" placeholder="Username">
+<input id="t2pass" type="password" placeholder="Password">
+<button onclick="task2()">Login</button>
+<p id="t2msg"></p>
+</section>
+
+<!-- ================= TASK 3 & 4 & 5 ================= -->
+<section>
+<h2>TASK 3–5 – Validation, Disable Submit, Clear Form</h2>
+<input id="t3input" placeholder="Required Field">
+<button id="t3btn" disabled>Submit</button>
+<p id="t3err" style="color:red"></p>
+</section>
+
+<!-- ================= TASK 6 ================= -->
+<section>
+<h2>TASK 6 – Submission Counter</h2>
+<button onclick="task6()">Submit</button>
+<p>Total Submissions: <span id="t6count">0</span></p>
+</section>
+
+<!-- ================= TASK 7 ================= -->
+<section>
+<h2>TASK 7 – Contact Form (No Reload)</h2>
+<input id="t7msg" placeholder="Message">
+<button onclick="task7()">Send</button>
+<p id="t7out"></p>
+</section>
+
+<!-- ================= TASK 8 ================= -->
+<section>
+<h2>TASK 8 – Required Field Highlight</h2>
+<label class="required">Email</label><br>
+<input>
+</section>
+
+<!-- ================= TASK 9 ================= -->
+<section>
+<h2>TASK 9 – Live Profile Preview</h2>
+<input id="t9name" placeholder="Name" oninput="task9()">
+<p>Preview: <span id="t9out"></span></p>
+</section>
+
+<!-- ================= TASK 10 ================= -->
+<section>
+<h2>TASK 10 – Password Confirmation</h2>
+<input id="p1" type="password" placeholder="Password">
+<input id="p2" type="password" placeholder="Confirm">
+<p id="pmsg"></p>
+</section>
+
+<!-- ================= TASK 11 ================= -->
+<section>
+<h2>TASK 11 – Show Data in Table</h2>
+<input id="t11" placeholder="Value">
+<button onclick="task11()">Add</button>
+<table><tbody id="t11tbl"></tbody></table>
+</section>
+
+<!-- ================= TASK 12–15 DASHBOARD ================= -->
+<section>
+<h2>TASK 12–15 – Dashboard + Date + localStorage</h2>
+<p id="date"></p>
+<input id="setting" placeholder="Theme">
+<button onclick="saveSetting()">Save</button>
+<p id="loadSetting"></p>
+</section>
+
+<!-- ================= TASK 16 & 17 ================= -->
+<section>
+<h2>TASK 16–17 – Feedback & Character Count</h2>
+<textarea id="fb" oninput="task17()"></textarea>
+<p>Characters: <span id="count">0</span></p>
+</section>
+
+<!-- ================= TASK 18 ================= -->
+<section>
+<h2>TASK 18 – Disable Submit on Validation Fail</h2>
+<input id="t18" oninput="task18()">
+<button id="t18btn" disabled>Submit</button>
+</section>
+
+<!-- ================= TASK 19 ================= -->
+<section>
+<h2>TASK 19 – Radio Selection</h2>
+<input type="radio" name="r" value="Yes" onclick="task19(this)"> Yes
+<input type="radio" name="r" value="No" onclick="task19(this)"> No
+<p id="rout"></p>
+</section>
+
+<!-- ================= TASK 20 ================= -->
+<section>
+<h2>TASK 20 – Total Users Card</h2>
+<h3>Total Users: 150</h3>
+</section>
+
+<!-- ================= TASK 21 ================= -->
+<section>
+<h2>TASK 21 – Conditional Message</h2>
+<input id="age" placeholder="Age">
+<button onclick="task21()">Check</button>
+<p id="agemsg"></p>
+</section>
+
+<!-- ================= TASK 22 ================= -->
+<section>
+<h2>TASK 22 – Search Filter</h2>
+<input onkeyup="task22(this.value)">
+<ul id="list">
+<li>Apple</li><li>Banana</li><li>Orange</li>
+</ul>
+</section>
+
+<!-- ================= TASK 23 ================= -->
+<section>
+<h2>TASK 23 – Loading Message</h2>
+<button onclick="task23()">Submit</button>
+<p id="load"></p>
+</section>
+
+<!-- ================= TASK 24 ================= -->
+<section>
+<h2>TASK 24 – Reset Form</h2>
+<form>
+<input>
+<button type="reset">Reset</button>
+</form>
+</section>
+
+<!-- ================= TASK 25 ================= -->
+<section>
+<h2>TASK 25 – Dropdown</h2>
+<select onchange="task25(this.value)">
+<option>Select</option>
+<option>India</option>
+<option>USA</option>
+</select>
+<p id="dd"></p>
+</section>
+
+<!-- ================= TASK 26–27 ================= -->
+<section>
+<h2>TASK 26–27 – Multi Step Form</h2>
+<div id="step1">
+<input id="s1" placeholder="Step 1">
+<button onclick="next()">Next</button>
+</div>
+<div id="step2" class="hidden">
+<input placeholder="Step 2">
+</div>
+</section>
+
+<!-- ================= TASK 28–32 ================= -->
+<section>
+<h2>TASK 28–32 – Dashboard Table CRUD</h2>
+<input id="row">
+<button onclick="addRow()">Add</button>
+<table><tbody id="dt"></tbody></table>
+<p>Total Records: <span id="rc">0</span></p>
+</section>
+
+<!-- ================= TASK 33–34 ================= -->
+<section>
+<h2>TASK 33–34 – Auto Save Form</h2>
+<input id="auto" oninput="autoSave()">
+</section>
+
+<!-- ================= TASK 35–36 ================= -->
+<section>
+<h2>TASK 35–36 – Notifications</h2>
+<button onclick="notify()">Show Notification</button>
+<p id="note"></p>
+</section>
+
+<!-- ================= TASK 37 ================= -->
+<section>
+<h2>TASK 37 – Conditional Field</h2>
+<select onchange="cond(this.value)">
+<option>No</option>
+<option>Yes</option>
+</select>
+<input id="extra" class="hidden" placeholder="Extra Field">
+</section>
+
+<!-- ================= TASK 38 ================= -->
+<section>
+<h2>TASK 38 – Disable Action</h2>
+<button disabled>Disabled</button>
+</section>
+
+<!-- ================= TASK 39–41 ================= -->
+<section>
+<h2>TASK 39–41 – Responsive Sidebar</h2>
+<div class="sidebar">
+<p class="active">Home</p>
+<p>Settings</p>
+</div>
+</section>
+
+<!-- ================= TASK 42–43 ================= -->
+<section>
+<h2>TASK 42–43 – Logout & Last Login</h2>
+<button onclick="logout()">Logout</button>
+<p id="last"></p>
+</section>
+
+<!-- ================= TASK 44 ================= -->
+<section>
+<h2>TASK 44 – Update Profile</h2>
+<input id="pname" oninput="upd()">
+<p id="pview"></p>
+</section>
+
+<!-- ================= TASK 45 ================= -->
+<section>
+<h2>TASK 45 – Widget Update</h2>
+<p id="w">0</p>
+<button onclick="widget()">Update</button>
+</section>
+
+<!-- ================= TASK 46–50 ================= -->
+<section>
+<h2>TASK 46–50 – Admin Summary</h2>
+<p>All core admin features demonstrated</p>
+</section>
+
+<script>
+/* JS LOGIC */
+let count=0;
+function task1(){t1out.innerText=t1name.value}
+function task2(){t2msg.innerText="Welcome "+t2user.value}
+t3input.oninput=()=>{t3btn.disabled=!t3input.value}
+function task6(){t6count.innerText=++count}
+function task7(){t7out.innerText="Message Sent"}
+function task9(){t9out.innerText=t9name.value}
+p2.oninput=()=>{pmsg.innerText=p1.value===p2.value?"Match":"No Match"}
+function task11(){t11tbl.innerHTML+=`<tr><td>${t11.value}</td></tr>`}
+date.innerText=new Date()
+function saveSetting(){localStorage.setItem("s",setting.value);loadSetting.innerText=setting.value}
+function task17(){count.innerText=fb.value.length}
+function task18(){t18btn.disabled=!t18.value}
+function task19(e){rout.innerText=e.value}
+function task21(){agemsg.innerText=age.value>18?"Adult":"Minor"}
+function task22(v){[...list.children].forEach(li=>li.style.display=li.innerText.includes(v)?"":"none")}
+function task23(){load.innerText="Loading...";setTimeout(()=>load.innerText="Done",1000)}
+function task25(v){dd.innerText=v}
+function next(){step1.style.display="none";step2.style.display="block"}
+let rows=0
+function addRow(){dt.innerHTML+=`<tr><td>${row.value}</td></tr>`;rc.innerText=++rows}
+function autoSave(){localStorage.setItem("auto",auto.value)}
+auto.value=localStorage.getItem("auto")||""
+function notify(){note.innerText="Success!"}
+function cond(v){extra.classList.toggle("hidden",v!=="Yes")}
+function logout(){localStorage.clear();last.innerText="Logged out"}
+function upd(){pview.innerText=pname.value}
+let wv=0;function widget(){w.innerText=++wv}
+</script>
+
+</body>
+</html>

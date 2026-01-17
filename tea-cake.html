@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Dessert House</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ================= HEADER ================= */
+header{
+    background:#ffd6d6;
+    padding:15px 30px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    border-bottom:2px solid #c77;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.logo img{ width:200px; }
+.logo h2{ color:#710125; }
+
+nav{
+    display:flex;
+    gap:30px;
+}
+nav a{
+    text-decoration:none;
+    color:#7a0032;
+    font-weight:600;
+}
+
+/* ================= SEARCH BAR (EXACT STYLE) ================= */
+.right{
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.search-wrapper{
+    position:relative;
+    cursor:pointer;
+}
+
+.search-wrapper input{
+    width:180px;
+    padding:8px 40px 8px 18px;
+    border-radius:25px;
+    border:1.5px solid #7a0032;
+    background:white;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.search-wrapper input::placeholder{
+    color:#b56;
+    font-weight:600;
+}
+
+.search-wrapper img{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    width:18px;
+}
+
+/* ================= LOGIN BUTTON ================= */
+.login-btn{
+    padding:8px 16px;
+    border-radius:20px;
+    border:1.5px solid #7a0032;
+    background:#fff;
+    color:#7a0032;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* ================= MAIN ================= */
+main{
+    padding:80px 20px;
+    text-align:center;
+}
+
+/* ================= MODAL COMMON ================= */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.4);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+.modal-box{
+    background:#fff;
+    width:350px;
+    padding:25px;
+    border-radius:18px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:15px;
+    top:12px;
+    cursor:pointer;
+    font-size:20px;
+    color:#c33;
+}
+
+/* ================= LOGIN MODAL ================= */
+.modal-box input{
+    width:100%;
+    padding:12px;
+    margin:15px 0;
+    border-radius:10px;
+    border:1px solid #ddd;
+    background:#eee;
+}
+
+.switch{
+    text-align:right;
+    color:#0057ff;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.modal-box button{
+    width:100%;
+    padding:12px;
+    background:#ffd6d6;
+    border:none;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+/* ================= SEARCH MODAL ================= */
+.search-items{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    margin-top:20px;
+}
+
+.search-items a{
+    padding:8px 12px;
+    background:#f1f1f1;
+    border-radius:8px;
+    text-decoration:none;
+    color:#555;
+    font-weight:600;
+    text-align:center;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+    nav{
+        width:100%;
+        justify-content:center;
+        margin-top:10px;
+    }
+    .right{
+        width:100%;
+        justify-content:center;
+        margin-top:10px;
+    }
+} 
+
+/* FOOTER CSS */
+
+.footer{
+    background:#ffd4d4;
+    padding:80px 30px 50px;
+    position:relative;
+}
+
+/* WAVE SHAPE */
+.footer-wave{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:60px;
+    background:#f9eded;
+    border-bottom-left-radius:100% 40px;
+    border-bottom-right-radius:100% 40px;
+}
+
+.footer-title{
+    text-align:center;
+    color:#7a0032;
+    font-size:28px;
+    margin-bottom:40px;
+    text-decoration:underline;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:40px;
+    align-items:flex-start;
+}
+
+.footer-logo img{
+    width:200px;
+    margin-bottom:10px;
+}
+.footer-logo h3{
+    color:#7a0032;
+}
+
+.footer-links{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    border-left:2px solid #7a0032;
+    padding-left:30px;
+}
+
+.footer-links a{
+    text-decoration:none;
+    color:#7a0032;
+    font-weight:600;
+}
+
+.footer-links a:hover{
+    text-decoration:underline;
+}
+
+.footer-contact{
+    border-left:2px solid #7a0032;
+    padding-left:30px;
+}
+
+.footer-contact p{
+    margin-bottom:12px;
+    color:#7a0032;
+    font-weight:600;
+}
+
+.social-icons{
+    display:flex;
+    gap:15px;
+    margin-top:10px;
+}
+
+.social-icons img{
+    width:32px;
+    cursor:pointer;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+    .footer-container{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:600px){
+    .footer-container{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .footer-links,
+    .footer-contact{
+        border-left:none;
+        padding-left:0;
+    }
+
+    .social-icons{
+        justify-content:center;
+    }
+}
+.all-desserts{
+  padding:80px 70px;
+  background:#ffffff;
+  text-align:center;
+}
+
+.page-title{
+  font-size:32px;
+  color:#7b001c;
+  margin-bottom:60px;
+  font-weight:600;
+}
+
+.dessert-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:60px;
+}
+
+/* CARD */
+.dessert-card{
+  background:#f9ecec;
+  border-radius:22px;
+  padding:25px;
+  border-color: black;
+  border-style: solid;
+  transition:transform 0.3s ease;
+}
+
+.dessert-card:hover{
+  transform:translateY(-6px);
+}
+
+/* IMAGE HOVER EFFECT */
+.image-box{
+  position:relative;
+  width:100%;
+  height:260px;
+  border-radius:22px;
+  overflow:hidden;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.image-box img{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  transition:opacity 0.4s ease;
+}
+
+.img-default{ opacity:1; }
+.img-hover{ opacity:0; }
+
+.dessert-card:hover .img-default{
+  opacity:0;
+}
+
+.dessert-card:hover .img-hover{
+  opacity:1;
+}
+
+/* TEXT */
+.dessert-card h3{
+  margin-top:22px;
+  font-size:20px;
+  color:#7b001c;
+  font-weight:600;
+}
+
+.price{
+  margin:10px 0 18px;
+  font-size:18px;
+  color:#333;
+  font-weight:600;
+}
+
+/* BUTTON */
+.order-btn{
+  display:inline-block;
+  padding:12px 40px;
+  background:#e84b6a;
+  color:#fff;
+  border-radius:30px;
+  text-decoration:none;
+  font-size:16px;
+  font-weight:600;
+  transition:0.3s ease;
+}
+
+.order-btn:hover{
+  background:#d13f5c;
+}
+
+/* RESPONSIVE */
+@media(max-width:992px){
+  .dessert-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px){
+  .dessert-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+    align-items:center;
+}
+
+/* DROPDOWN */
+.dropdown{
+    position:relative;
+}
+
+.dropdown-menu{
+    display:none;
+    position:absolute;
+    top:40px;
+    left:0;
+    width:220px;
+    background:#fdecec;
+    border:1.5px solid #000;
+    z-index:999;
+}
+
+.dropdown-menu li{
+    padding:12px 18px;
+}
+
+.dropdown-menu li a{
+    display:block;
+    color:#7a0032;
+    font-weight:600;
+}
+
+.dropdown-menu li:hover{
+    background:#f7caca;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+   <div class="logo">
+    <a href="index.html">
+        <img src="logo.png" alt="The Dessert House">
+    </a>
+   
+</div>
+
+  <nav>
+  <ul>
+    <li><a href="aboutus.html">About Us</a></li>
+
+    <li class="dropdown">
+      <a href="javascript:void(0)" id="dessertsBtn">Desserts</a>
+      <ul class="dropdown-menu" id="dessertsMenu">
+        <li><a href="desserts.html">All Desserts</a></li>
+        <li><a href="pastry.html">Pastry</a></li>
+        <li><a href="brownies.html">Brownies</a></li>
+        <li><a href="tart.html">Tart</a></li>
+        <li><a href="tea-cake.html">Tea Cake</a></li>
+        <li><a href="cup-cake.html">Cup Cake</a></li>
+        <li><a href="jar-cake.html">Jar Cake</a></li>
+        <li><a href="combos.html">Combos</a></li>
+      </ul>
+    </li>
+
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+    <div class="right">
+        <!-- SEARCH BAR -->
+        <div class="search-wrapper" onclick="openSearch()">
+            <input type="text" placeholder="Search" readonly>
+            <img src="searchicon.png" alt="search">
+        </div>
+
+        <button class="login-btn" onclick="openLogin()">Log In / Sign Up</button>
+    </div>
+</header>
+<section class="all-desserts">
+
+  <h2 class="page-title">Tea Cake</h2>
+
+  <div class="dessert-grid">
+       <!-- CARD 2 -->
+    <div class="dessert-card">
+      <div class="image-box">
+        <img src="blackforest1.png" class="img-default">
+        <img src="blackforest2.png" class="img-hover">
+      </div>
+      <h3>Black Forest Tea Cake</h3>
+      <p class="price">Rs. 99/-</p>
+      <a href="orderonline.html" class="order-btn">Order Online</a>
+    </div>
+
+  
+       <!-- CARD 13 -->
+    <div class="dessert-card">
+      <div class="image-box">
+        <img src="cupcakes.png" class="img-default">
+        <img src="teacake1.png" class="img-hover">
+      </div>
+      <h3>Dense Loaf Tea Cake</h3>
+      <p class="price">Rs. 99/-</p>
+      <a href="orderonline.html" class="order-btn">Order Online</a>
+    </div>
+
+    <!-- CARD 14 -->
+    <div class="dessert-card">
+      <div class="image-box">
+        <img src="teacake2.png" class="img-default">
+        <img src="teacakes.png"img-hover">
+      </div>
+      <h3>Marble Tea Cake</h3>
+      <p class="price">Rs. 99/-</p>
+      <a href="orderonline.html" class="order-btn">Order Online</a>
+    </div>
+
+      <!-- CARD 3 -->
+    <div class="dessert-card">
+      <div class="image-box">
+        <img src="redvelvet.png" class="img-default">
+        <img src="redvelvet2.png" class="img-hover">
+      </div>
+      <h3>Red Velvet Pastry</h3>
+      <p class="price">Rs. 99/-</p>
+      <a href="orderonline.html" class="order-btn">Order Online</a>
+    </div>
+    <!-- CARD 15 -->
+    <div class="dessert-card">
+      <div class="image-box">
+        <img src="teacake1.png" class="img-default">
+        <img src="teacake2.png" class="img-hover">
+      </div>
+      <h3>Banofee High Tea Cake</h3>
+      <p class="price">Rs. 99/-</p>
+      <a href="orderonline.html" class="order-btn">Order Online</a>
+    </div>
+    <!-- CARD 1 -->
+    <div class="dessert-card">
+      <div class="image-box">
+        <img src="butterscotch1.png" class="img-default">
+        <img src="butterscotch2.png" class="img-hover">
+      </div>
+      <h3>Butterscotch Pastries</h3>
+      <p class="price">Rs. 99/-</p>
+      <a href="orderonline.html" class="order-btn">Order Online</a>
+    </div>
+
+ 
+
+       <!-- CARD 4 -->
+    <div class="dessert-card">
+      <div class="image-box">
+        <img src="brownies1.png" class="img-default">
+        <img src="brownies2.png" class="img-hover">
+      </div>
+      <h3>Kitkat Brownies</h3>
+      <p class="price">Rs. 99/-</p>
+      <a href="orderonline.html" class="order-btn">Order Online</a>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="dessert-card">
+      <div class="image-box">
+        <img src="brownies3.png" class="img-default">
+        <img src="brownies4.png" class="img-hover">
+      </div>
+      <h3>Classic Walnut Brownies</h3>
+      <p class="price">Rs. 99/-</p>
+      <a href="orderonline.html" class="order-btn">Order Online</a>
+    </div>
+
+    <!-- CARD 6 -->
+    <div class="dessert-card">
+      <div class="image-box">
+        <img src="brownies.png" class="img-default">
+        <img src="brownies1.png" class="img-hover">
+      </div>
+      <h3>Double Choclate Brownies</h3>
+      <p class="price">Rs. 99/-</p>
+      <a href="orderonline.html" class="order-btn">Order Online</a>
+    </div>
+       <!-- CARD 7 -->
+    <div class="dessert-card">
+      <div class="image-box">
+        <img src="jarcakes.png" class="img-default">
+        <img src="jaroreo.png" class="img-hover">
+      </div>
+      <h3>Oreo Single jar-cake</h3>
+      <p class="price">Rs. 99/-</p>
+      <a href="orderonline.html" class="order-btn">Order Online</a>
+    </div>
+
+    <!-- CARD 8 -->
+    <div class="dessert-card">
+      <div class="image-box">
+        <img src="fruit-single-jar-cake-jar1286fruit-AAA 1 (1).png" class="img-default">
+        <img src="butterscotch1.png" class="img-hover">
+      </div>
+      <h3>Fruit Single jar-cake</h3>
+      <p class="price">Rs. 99/-</p>
+      <a href="orderonline.html" class="order-btn">Order Online</a>
+    </div>
+
+    <!-- CARD 9 -->
+    <div class="dessert-card">
+      <div class="image-box">
+        <img src="cupcake1.png" class="img-default">
+        <img src="cupcake2.png" class="img-hover">
+      </div>
+      <h3>Kitkat Cup Cakes</h3>
+      <p class="price">Rs. 99/-</p>
+      <a href="orderonline.html" class="order-btn">Order Online</a>
+    </div>
+       <!-- CARD 10 -->
+    <div class="dessert-card">
+      <div class="image-box">
+        <img src="chocklatecucake1.png" class="img-default">
+        <img src="chocklatecupcake.png" class="img-hover">
+      </div>
+      <h3>Oreo Cream Cupcake</h3>
+      <p class="price">Rs. 99/-</p>
+      <a href="orderonline.html" class="order-btn">Order Online</a>
+    </div>
+
+    <!-- CARD 11 -->
+    <div class="dessert-card">
+      <div class="image-box">
+        <img src="cupcake1.png" class="img-default">
+        <img src="cupcakes.png" class="img-hover">
+      </div>
+      <h3>Pineapple Cupcake</h3>
+      <p class="price">Rs. 99/-</p>
+      <a href="orderonline.html" class="order-btn">Order Online</a>
+    </div>
+
+    <!-- CARD 12 -->
+    <div class="dessert-card">
+      <div class="image-box">
+        <img src="cupcakes.png" class="img-default">
+        <img src="cupcake2.png" class="img-hover">
+      </div>
+      <h3>Strawberry cupcake</h3>
+      <p class="price">Rs. 99/-</p>
+      <a href="orderonline.html" class="order-btn">Order Online</a>
+    </div>
+
+    <!-- DUPLICATE BELOW TO MAKE 24 CARDS -->
+
+    <!-- Just change image names and titles -->
+
+  </div>
+</section>
+
+
+<!-- ================= LOGIN MODAL ================= -->
+<div class="modal" id="loginModal">
+    <div class="modal-box">
+        <span class="close" onclick="closeLogin()">✖</span>
+        <h2>Login / Sign Up</h2>
+
+        <input id="loginInput" placeholder="Enter Email ID">
+        <div class="switch" onclick="toggleLogin()">With Mobile</div>
+
+        <button onclick="submitLogin()">Get OTP →</button>
+
+        <p style="font-size:13px;margin-top:15px;">
+            By continuing I agree to Terms & Conditions and Privacy Policy
+        </p>
+    </div>
+</div>
+
+<!-- ================= SEARCH MODAL ================= -->
+<div class="modal" id="searchModal">
+    <div class="modal-box">
+        <span class="close" onclick="closeSearch()">✖</span>
+        <h3>Search Desserts</h3>
+
+        <div class="search-items">
+            <a href="brownies.html">Brownies</a>
+            <a href="pastry.html">Pastry</a>
+            <a href="cupcake.html">Cup cake</a>
+            <a href="tart.html">Tart</a>
+            <a href="teacake.html">Tea cake</a>
+            <a href="jarcake.html">Jar cake</a>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    <div class="footer-wave"></div>
+
+    <h2 class="footer-title">Quick links</h2>
+
+    <div class="footer-container">
+
+        <!-- LOGO SECTION -->
+        <div class="footer-logo">
+            <img src="logo.png" alt="The Dessert House">
+           
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="footer-links">
+            <a href="aboutus.html">About Us</a>
+            <a href="desserts.html">Desserts</a>
+            <a href="contact.html">Contact</a>
+            <a href="blogs.html">Blogs</a>
+        </div>
+
+        <!-- POLICIES -->
+        <div class="footer-links">
+            <a href="faq.html">FAQ</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms and Conditions</a>
+            <a href="refund.html">Refund Policy</a>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="footer-contact">
+            <p>📞 +91 987 654 3210</p>
+            <p> contact@thedesserthouse.in</p>
+
+            <div class="social-icons">
+                <a href="https://youtube.com" target="_blank">
+                    <img src="youtubelogo.png" alt="YouTube">
+                </a>
+                <a href="https://facebook.com" target="_blank">
+                    <img src="fblogo.png" alt="Facebook">
+                </a>
+                <a href="https://instagram.com" target="_blank">
+                    <img src="instalogo.png" alt="Instagram">
+                </a>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+<script>
+let emailMode = true;
+
+function openLogin(){
+    loginModal.style.display="flex";
+}
+function closeLogin(){
+    loginModal.style.display="none";
+}
+function toggleLogin(){
+    loginInput.placeholder = emailMode ? "Enter Mobile Number" : "Enter Email ID";
+    emailMode = !emailMode;
+}
+function submitLogin(){
+    if(loginInput.value===""){
+        alert("Please enter Email or Mobile");
+        return;
+    }
+    closeLogin();
+    alert("Login Successful");
+}
+
+function openSearch(){
+    searchModal.style.display="flex";
+}
+function closeSearch(){
+    searchModal.style.display="none";
+}
+
+const dessertsBtn = document.getElementById("dessertsBtn");
+const dessertsMenu = document.getElementById("dessertsMenu");
+
+dessertsBtn.addEventListener("click", () => {
+  dessertsMenu.style.display =
+    dessertsMenu.style.display === "block" ? "none" : "block";
+});
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".dropdown")) {
+    dessertsMenu.style.display = "none";
+  }
+});
+
+</script>
+
+
+</body>
+</html>

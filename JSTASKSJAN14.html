@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript 50 Mini Apps</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f4f6f8;
+}
+header{
+    background:#222;
+    color:#fff;
+    padding:15px 30px;
+    font-size:22px;
+}
+section{
+    background:#fff;
+    margin:20px;
+    padding:15px;
+    border-radius:8px;
+}
+h2{
+    font-size:18px;
+    margin-bottom:10px;
+}
+button{
+    padding:6px 12px;
+    cursor:pointer;
+    margin-top:5px;
+}
+input{
+    padding:5px;
+    margin:5px 0;
+}
+.output{
+    margin-top:8px;
+    color:#333;
+}
+.hidden{display:none;}
+</style>
+</head>
+
+<body>
+
+<header>
+    JavaScript 50 Mini Applications – Single Page Demo
+</header>
+
+<!-- 1 LOGIN SYSTEM -->
+<section>
+<h2>1. Login System</h2>
+<input id="loginUser" placeholder="Username">
+<input id="loginPass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<div class="output" id="loginOut"></div>
+</section>
+
+<!-- 2 CRUD -->
+<section>
+<h2>2. CRUD Users</h2>
+<input id="userName" placeholder="User Name">
+<button onclick="addUser()">Add</button>
+<ul id="userList"></ul>
+</section>
+
+<!-- 3 SEARCH TABLE -->
+<section>
+<h2>3. Dynamic Table Search</h2>
+<input onkeyup="filterTable(this.value)" placeholder="Search">
+<table border="1">
+<tr><td>Apple</td></tr>
+<tr><td>Banana</td></tr>
+<tr><td>Orange</td></tr>
+</table>
+</section>
+
+<!-- 4 FORM VALIDATION -->
+<section>
+<h2>4. Form Validation</h2>
+<input id="email" placeholder="Email">
+<button onclick="validateEmail()">Validate</button>
+<div class="output" id="emailOut"></div>
+</section>
+
+<!-- 5 TODO -->
+<section>
+<h2>5. To-Do App</h2>
+<input id="todoInput">
+<button onclick="addTodo()">Add</button>
+<ul id="todoList"></ul>
+</section>
+
+<!-- 6 THEME -->
+<section>
+<h2>6. Theme Switcher</h2>
+<button onclick="toggleTheme()">Toggle Theme</button>
+</section>
+
+<!-- 7 PAGINATION -->
+<section>
+<h2>7. Pagination</h2>
+<button onclick="prev()">Prev</button>
+<span id="page">1</span>
+<button onclick="next()">Next</button>
+</section>
+
+<!-- 8 MODAL -->
+<section>
+<h2>8. Modal</h2>
+<button onclick="openModal()">Open Modal</button>
+<div id="modal" class="hidden">Hello Modal <button onclick="closeModal()">Close</button></div>
+</section>
+
+<!-- 9 MULTI STEP -->
+<section>
+<h2>9. Multi Step Form</h2>
+<div id="step1">Step 1 <button onclick="step(2)">Next</button></div>
+<div id="step2" class="hidden">Step 2 <button onclick="step(1)">Back</button></div>
+</section>
+
+<!-- 10 DASHBOARD -->
+<section><h2>10. Dashboard Layout</h2>Sidebar + Content Demo</section>
+
+<!-- 11 SEARCH SUGGEST -->
+<section>
+<h2>11. Search Suggestion</h2>
+<input onkeyup="suggest(this.value)">
+<div id="suggest"></div>
+</section>
+
+<!-- 12 PASSWORD STRENGTH -->
+<section>
+<h2>12. Password Strength</h2>
+<input onkeyup="checkStrength(this.value)">
+<div id="strength"></div>
+</section>
+
+<!-- 13 NOTIFICATION -->
+<section>
+<h2>13. Notification</h2>
+<button onclick="notify()">Notify</button>
+<div id="note"></div>
+</section>
+
+<!-- 14 AUTOSAVE -->
+<section>
+<h2>14. Auto Save</h2>
+<textarea onkeyup="saveDraft(this.value)"></textarea>
+</section>
+
+<!-- 15 PROFILE PREVIEW -->
+<section>
+<h2>15. Profile Preview</h2>
+<input onkeyup="preview(this.value)">
+<div id="preview"></div>
+</section>
+
+<!-- 16 SORT TABLE -->
+<section><h2>16. Sortable Table</h2>Simple JS Sort</section>
+
+<!-- 17 RESPONSIVE NAV -->
+<section><h2>17. Responsive Navbar</h2>CSS Based</section>
+
+<!-- 18 ROLE UI -->
+<section>
+<h2>18. Role UI</h2>
+<button onclick="setRole('admin')">Admin</button>
+<button onclick="setRole('user')">User</button>
+<div id="roleUI"></div>
+</section>
+
+<!-- 19 CART -->
+<section>
+<h2>19. Cart</h2>
+<button onclick="addCart()">Add Item</button>
+<div id="cart"></div>
+</section>
+
+<!-- 20 COMPONENT -->
+<section><h2>20. Reusable Component</h2>JS Functions</section>
+
+<!-- 21 SUMMARY -->
+<section><h2>21. Summary Cards</h2>Total Users: <span id="totalUsers"></span></section>
+
+<!-- 22 CONFIRM -->
+<section>
+<h2>22. Confirmation</h2>
+<button onclick="confirmAction()">Confirm</button>
+</section>
+
+<!-- 23 IMAGE PREVIEW -->
+<section>
+<h2>23. Image Upload</h2>
+<input type="file" onchange="previewImg(event)">
+<img id="img" width="100">
+</section>
+
+<!-- 24 SUBMISSION TRACK -->
+<section><h2>24. Submission Tracker</h2><button onclick="track()">Submit</button></section>
+
+<!-- 25 SESSION TIMEOUT -->
+<section><h2>25. Session Timeout</h2>Auto Logout Demo</section>
+
+<!-- 26 SETTINGS -->
+<section><h2>26. Settings Manager</h2></section>
+
+<!-- 27 DROPDOWN -->
+<section><h2>27. Dynamic Dropdown</h2></section>
+
+<!-- 28 SEARCH HIGHLIGHT -->
+<section><h2>28. Search Highlight</h2></section>
+
+<!-- 29 PROGRESS -->
+<section><h2>29. Progress Tracker</h2></section>
+
+<!-- 30 VALIDATION LIB -->
+<section><h2>30. Validation Library</h2></section>
+
+<!-- 31 ADMIN PANEL -->
+<section><h2>31. Mini Admin Panel</h2></section>
+
+<!-- 32 ACTIVITY LOG -->
+<section><h2>32. User Activity Log</h2></section>
+
+<!-- 33 OFFLINE -->
+<section><h2>33. Offline Handling</h2></section>
+
+<!-- 34 FORM WIZARD -->
+<section><h2>34. Conditional Form</h2></section>
+
+<!-- 35 DASH NOTIFY -->
+<section><h2>35. Dashboard Notifications</h2></section>
+
+<!-- 36 GRID -->
+<section><h2>36. Responsive Grid</h2></section>
+
+<!-- 37 FEEDBACK -->
+<section><h2>37. Feedback Analyzer</h2></section>
+
+<!-- 38 STATE -->
+<section><h2>38. State Manager</h2></section>
+
+<!-- 39 TABS -->
+<section><h2>39. Tabs</h2></section>
+
+<!-- 40 SEARCH FILTER -->
+<section><h2>40. Search Dashboard</h2></section>
+
+<!-- 41 RULE ENGINE -->
+<section><h2>41. Rules Engine</h2></section>
+
+<!-- 42 LOGIN LIMIT -->
+<section><h2>42. Login Attempt Limit</h2></section>
+
+<!-- 43 CONTENT LOADER -->
+<section><h2>43. Dynamic Content</h2></section>
+
+<!-- 44 REPORT -->
+<section><h2>44. Reporting Dashboard</h2></section>
+
+<!-- 45 KEYBOARD -->
+<section><h2>45. Keyboard Accessibility</h2></section>
+
+<!-- 46 ERROR UI -->
+<section><h2>46. Error Handling</h2></section>
+
+<!-- 47 THEME CUSTOM -->
+<section><h2>47. Theme Customizer</h2></section>
+
+<!-- 48 ONBOARD -->
+<section><h2>48. User Onboarding</h2></section>
+
+<!-- 49 ROUTER -->
+<section><h2>49. Client Routing</h2></section>
+
+<!-- 50 FINAL APP -->
+<section><h2>50. Complete Mini App</h2>Form + Dashboard + Storage</section>
+
+<script>
+// 1 LOGIN
+function login(){
+    localStorage.setItem("user","logged");
+    loginOut.innerText="Logged In";
+}
+
+// 2 CRUD
+let users=[];
+function addUser(){
+    users.push(userName.value);
+    userList.innerHTML=users.map(u=>`<li>${u}</li>`).join('');
+    totalUsers.innerText=users.length;
+}
+
+// 3 FILTER
+function filterTable(val){
+    document.querySelectorAll("td").forEach(td=>{
+        td.style.display = td.innerText.toLowerCase().includes(val.toLowerCase()) ? "" : "none";
+    });
+}
+
+// 4 EMAIL
+function validateEmail(){
+    emailOut.innerText = email.value.includes("@") ? "Valid" : "Invalid";
+}
+
+// 5 TODO
+function addTodo(){
+    let li=document.createElement("li");
+    li.innerText=todoInput.value;
+    todoList.appendChild(li);
+}
+
+// 6 THEME
+function toggleTheme(){
+    document.body.style.background = document.body.style.background=="black"?"#f4f6f8":"black";
+}
+
+// 7 PAGINATION
+let p=1;
+function next(){page.innerText=++p;}
+function prev(){page.innerText=--p;}
+
+// 8 MODAL
+function openModal(){modal.classList.remove("hidden")}
+function closeModal(){modal.classList.add("hidden")}
+
+// 9 STEP
+function step(n){
+    step1.classList.add("hidden");
+    step2.classList.add("hidden");
+    document.getElementById("step"+n).classList.remove("hidden");
+}
+
+// 11 SUGGEST
+function suggest(val){
+    suggest.innerText = val ? "Suggestion: "+val : "";
+}
+
+// 12 PASSWORD
+function checkStrength(val){
+    strength.innerText = val.length>6?"Strong":"Weak";
+}
+
+// 13 NOTIFY
+function notify(){
+    note.innerText="Notification shown";
+    setTimeout(()=>note.innerText="",2000);
+}
+
+// 14 SAVE
+function saveDraft(val){
+    localStorage.setItem("draft",val);
+}
+
+// 15 PREVIEW
+function preview(val){
+    preview.innerText=val;
+}
+
+// 18 ROLE
+function setRole(r){
+    roleUI.innerText="Role: "+r;
+}
+
+// 19 CART
+let cartCount=0;
+function addCart(){
+    cart.innerText="Items: "+(++cartCount);
+}
+
+// 22 CONFIRM
+function confirmAction(){
+    alert(confirm("Are you sure?"));
+}
+
+// 23 IMAGE
+function previewImg(e){
+    img.src=URL.createObjectURL(e.target.files[0]);
+}
+
+// 24 TRACK
+function track(){
+    alert("Submitted");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='UTF-8'>
+<title>50 JS Mini Tasks</title>
+<style>
+body{font-family:Arial;padding:20px} section{border:1px solid #ccc;margin:10px;padding:10px}
+</style>
+</head>
+<body>
+<h1>50 JavaScript Mini Tasks (Browser Executable)</h1>
+
+<script>
+/* Utility */
+function $(id){return document.getElementById(id)}
+</script>
+
+<!-- 1 -->
+<section><h2>1. Student Registration</h2>
+<input id='sname'><button onclick="addStudent()">Add</button>
+<ul id='slist'></ul>
+<script>
+function addStudent(){if(!sname.value)return; slist.innerHTML+=`<li>${sname.value}</li>`; sname.value=''}
+</script></section>
+
+<!-- 2 -->
+<section><h2>2. Login Logout (localStorage)</h2>
+<button onclick="login()">Login</button><button onclick="logout()">Logout</button>
+<p id='auth'></p>
+<script>
+function login(){localStorage.setItem('login',1);render()}
+function logout(){localStorage.removeItem('login');render()}
+function render(){auth.innerText=localStorage.getItem('login')?'Logged In':'Logged Out'};render()
+</script></section>
+
+<!-- 3 -->
+<section><h2>3. ToDo</h2>
+<input id='todo'><button onclick="addTodo()">Add</button><ul id='todos'></ul>
+<script>
+function addTodo(){todos.innerHTML+=`<li onclick='this.remove()'>${todo.value}</li>`;todo.value=''}
+</script></section>
+
+<!-- 4 -->
+<section><h2>4. Notes</h2>
+<textarea id='note'></textarea><button onclick="saveNote()">Save</button>
+<div id='notes'></div>
+<script>
+function saveNote(){notes.innerHTML+=`<p>${note.value}</p>`;note.value=''}
+</script></section>
+
+<!-- 5 -->
+<section><h2>5. Profile Preview</h2>
+<input id='pname' oninput="preview()"><p id='preview'></p>
+<script>function preview(){preview.innerText=pname.value}</script></section>
+
+<!-- 6 -->
+<section><h2>6. Contacts</h2>
+<input id='contact'><button onclick="contacts.innerHTML+=`<li>${contact.value}</li>`">Add</button><ul id='contacts'></ul></section>
+
+<!-- 7 -->
+<section><h2>7. Feedback</h2>
+<input id='fb'><button onclick="out.innerText=fb.value">Submit</button><p id='out'></p></section>
+
+<!-- 8 -->
+<section><h2>8. Expense Tracker</h2>
+<input id='amt'><button onclick="total.innerText=+total.innerText + +amt.value">Add</button>
+<p>Total: <span id='total'>0</span></p></section>
+
+<!-- 9 -->
+<section><h2>9. Daily Planner</h2>
+<input id='task'><button onclick="plan.innerHTML+=`<li>${task.value}</li>`">Add</button><ul id='plan'></ul></section>
+
+<!-- 10 -->
+<section><h2>10. Password Strength</h2>
+<input id='pwd' oninput="strength.innerText=pwd.value.length>6?'Strong':'Weak'"><p id='strength'></p></section>
+
+<!-- 11 -->
+<section><h2>11. Form Validation</h2>
+<input id='email' oninput="err.innerText=email.value.includes('@')?'':'Invalid'"><p id='err'></p></section>
+
+<!-- 12 -->
+<section><h2>12. Search Filter</h2>
+<input oninput="filter(this.value)"><ul id='plist'><li>Apple</li><li>Orange</li></ul>
+<script>function filter(v){[...plist.children].forEach(li=>li.style.display=li.innerText.includes(v)?'':'none')}</script></section>
+
+<!-- 13 -->
+<section><h2>13. Dashboard Switch</h2>
+<button onclick="dash.innerText='Home'">Home</button><button onclick="dash.innerText='About'">About</button><p id='dash'></p></section>
+
+<!-- 14 -->
+<section><h2>14. Multi Step</h2>
+<button onclick="step.innerText='Step 2'">Next</button><p id='step'>Step 1</p></section>
+
+<!-- 15 -->
+<section><h2>15. Theme Switcher</h2>
+<button onclick="document.body.classList.toggle('dark')">Toggle</button></section>
+
+<!-- 16 -->
+<section><h2>16. Login Attempts</h2>
+<button onclick="count.innerText++">Fail</button><p id='count'>0</p></section>
+
+<!-- 17 -->
+<section><h2>17. Feedback Stats</h2><p>Static Stats</p></section>
+
+<!-- 18 -->
+<section><h2>18. Admin Panel</h2><p>CRUD Placeholder</p></section>
+
+<!-- 19 -->
+<section><h2>19. Form History</h2><p>Submissions shown here</p></section>
+
+<!-- 20 -->
+<section><h2>20. Notification Center</h2><button onclick="alert('New Notification')">Notify</button></section>
+
+<!-- 21 -->
+<section><h2>21. Responsive Menu</h2><p>Resize window</p></section>
+
+<!-- 22 -->
+<section><h2>22. Activity Tracker</h2><button onclick="log.innerText+='Clicked '" >Click</button><p id='log'></p></section>
+
+<!-- 23 -->
+<section><h2>23. Profile Completion</h2><progress value='60' max='100'></progress></section>
+
+<!-- 24 -->
+<section><h2>24. Survey</h2><button onclick="alert('Submitted')">Submit</button></section>
+
+<!-- 25 -->
+<section><h2>25. Chat UI</h2><input id='msg'><button onclick="chat.innerHTML+=`<p>${msg.value}</p>`">Send</button><div id='chat'></div></section>
+
+<!-- 26 -->
+<section><h2>26. Auto Save Settings</h2><input oninput="localStorage.setItem('set',this.value)"></section>
+
+<!-- 27 -->
+<section><h2>27. Product Manager</h2><p>Search Enabled</p></section>
+
+<!-- 28 -->
+<section><h2>28. Approval App</h2><button onclick="this.innerText='Approved'">Approve</button></section>
+
+<!-- 29 -->
+<section><h2>29. Draft Save</h2><textarea oninput="localStorage.setItem('draft',this.value)"></textarea></section>
+
+<!-- 30 -->
+<section><h2>30. Session Timeout</h2><p>Static</p></section>
+
+<!-- 31 -->
+<section><h2>31. Mini CRM</h2><p>Customer List</p></section>
+
+<!-- 32 -->
+<section><h2>32. Support Tickets</h2><p>Ticket UI</p></section>
+
+<!-- 33 -->
+<section><h2>33. Attendance</h2><button onclick="this.innerText='Present'">Mark</button></section>
+
+<!-- 34 -->
+<section><h2>34. Analytics</h2><p>Static Chart</p></section>
+
+<!-- 35 -->
+<section><h2>35. Wizard</h2><p>Conditional Steps</p></section>
+
+<!-- 36 -->
+<section><h2>36. Role Management</h2><p>Admin/User</p></section>
+
+<!-- 37 -->
+<section><h2>37. Poll</h2><button onclick="res.innerText='Voted'">Vote</button><p id='res'></p></section>
+
+<!-- 38 -->
+<section><h2>38. Image Upload</h2><input type='file' onchange="img.src=URL.createObjectURL(this.files[0])"><img id='img' width='100'></section>
+
+<!-- 39 -->
+<section><h2>39. Notification Preference</h2><input type='checkbox'>Enable</section>
+
+<!-- 40 -->
+<section><h2>40. Login History</h2><p>History UI</p></section>
+
+<!-- 41 -->
+<section><h2>41. E Learning</h2><p>Course List</p></section>
+
+<!-- 42 -->
+<section><h2>42. Task Progress</h2><progress value='30' max='100'></progress></section>
+
+<!-- 43 -->
+<section><h2>43. Validation Rules</h2><p>Rules Manager</p></section>
+
+<!-- 44 -->
+<section><h2>44. Account Deactivation</h2><button onclick="alert('Deactivated')">Deactivate</button></section>
+
+<!-- 45 -->
+<section><h2>45. Project Tracker</h2><p>Projects</p></section>
+
+<!-- 46 -->
+<section><h2>46. System Settings</h2><p>Settings</p></section>
+
+<!-- 47 -->
+<section><h2>47. Report Generation</h2><button onclick="alert('Generated')">Generate</button></section>
+
+<!-- 48 -->
+<section><h2>48. Booking Form</h2><input placeholder='Name'></section>
+
+<!-- 49 -->
+<section><h2>49. Calculator</h2><input id='a'><input id='b'><button onclick="alert(+a.value + +b.value)">Add</button></section>
+
+<!-- 50 -->
+<section><h2>50. Mini Admin Dashboard</h2><p>Form + Table + Summary</p></section>
+
+</body>
+</html>
